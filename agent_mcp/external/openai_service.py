@@ -48,9 +48,17 @@ def initialize_openai_client() -> Optional[openai.OpenAI]:
 
     logger.info("Initializing OpenAI client...")
     try:
+        # Import base URL from config if using LLM gateway
+        from ..core.config import OPENAI_BASE_URL
+        
         # Create the OpenAI client instance
         # Original main.py:191
-        client = openai.OpenAI(api_key=OPENAI_API_KEY_ENV)
+        # Support custom base URL for LLM gateways (e.g., LiteLLM, AMD Gateway, etc.)
+        if OPENAI_BASE_URL:
+            logger.info(f"Using custom OpenAI base URL: {OPENAI_BASE_URL}")
+            client = openai.OpenAI(api_key=OPENAI_API_KEY_ENV, base_url=OPENAI_BASE_URL)
+        else:
+            client = openai.OpenAI(api_key=OPENAI_API_KEY_ENV)
 
         # Test the connection by making a simple, low-cost API call
         # Original main.py:193 (client.models.list())

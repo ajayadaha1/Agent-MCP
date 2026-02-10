@@ -115,7 +115,14 @@ async def _get_embeddings_batch_openai(
 
         # Create a separate async client for each batch for true concurrency
         # Using async client directly with HTTPX to ensure truly parallel requests
-        async_client = openai.AsyncOpenAI(api_key=openai_api_key)
+        # Support custom base URL for LLM gateways
+        from ...core.config import OPENAI_BASE_URL
+        
+        if OPENAI_BASE_URL:
+            async_client = openai.AsyncOpenAI(api_key=openai_api_key, base_url=OPENAI_BASE_URL)
+        else:
+            async_client = openai.AsyncOpenAI(api_key=openai_api_key)
+            
         response = await async_client.embeddings.create(
             input=validated_chunks,
             model=EMBEDDING_MODEL,

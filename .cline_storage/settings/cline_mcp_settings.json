@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "Agent-MCP": {
+      "url": "http://localhost:8082/sse",
+      "transport": "sse",
+      "autoApprove": [
+        "create_agent",
+        "view_status",
+        "terminate_agent",
+        "view_audit_log",
+        "get_agent_tokens",
+        "relaunch_agent",
+        "ask_project_rag",
+        "send_agent_message",
+        "get_agent_messages",
+        "broadcast_admin_message",
+        "assign_task",
+        "create_self_task",
+        "update_task_status",
+        "view_tasks",
+        "search_tasks",
+        "request_assistance",
+        "bulk_task_operations",
+        "delete_task",
+        "check_file_status",
+        "update_file_status",
+        "view_project_context",
+        "update_project_context",
+        "bulk_update_project_context",
+        "backup_project_context",
+        "validate_context_consistency",
+        "delete_project_context",
+        "view_file_metadata",
+        "update_file_metadata",
+        "get_system_prompt",
+        "test"
+      ]
+    },
+    "core-memory": {
+      "url": "http://localhost:3033/api/v1/mcp?source=VSCode",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer rc_pat_cmmftby8o9a68jqtveeh9s2z1gykr7mw27s89s5i"
+      }
+    }
+  }
+}

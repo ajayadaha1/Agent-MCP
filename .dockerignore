@@ -1,0 +1,4 @@
+# Add to .gitignore for Docker
+.env
+docker-compose.override.yml
+agent-mcp-data/

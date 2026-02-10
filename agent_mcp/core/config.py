@@ -234,6 +234,7 @@ def get_db_path() -> Path:
 
 # --- Environment Variable Check (Optional but good practice) ---
 OPENAI_API_KEY_ENV: Optional[str] = os.environ.get("OPENAI_API_KEY")  # From main.py:174
+OPENAI_BASE_URL: Optional[str] = os.environ.get("OPENAI_BASE_URL")  # For LLM gateways/proxies
 # Debug print statement removed for clean console output
 if not OPENAI_API_KEY_ENV:
     logger.error(
@@ -241,6 +242,9 @@ if not OPENAI_API_KEY_ENV:
     )
     # Depending on strictness, you might want to raise an exception or sys.exit(1) here
     # For now, just logging, as the openai_service.py will handle the client init failure.
+
+if OPENAI_BASE_URL:
+    logger.info(f"Using custom OpenAI base URL: {OPENAI_BASE_URL}")
 
 # --- Task Placement Configuration (System 8) ---
 ENABLE_TASK_PLACEMENT_RAG: bool = (

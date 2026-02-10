@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  agent-mcp-server:
+    build: .
+    container_name: agent-mcp-server
+    ports:
+      - "8082:8080"
+    volumes:
+      # Mount a local project directory (adjust this path to your project)
+      # Example: - C:/Users/YourName/Projects/MyProject:/project:rw
+      # For now, using current directory as fallback
+      - ${PROJECT_DIR:-./demo-project}:/project:rw
+      # Persistent database storage
+      - agent-mcp-data:/data
+      # Mount .env file for configuration
+      - ./.env:/app/.env:ro
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - AGENT_MCP_PROJECT_DIR=/project
+      - AGENT_MCP_HOST=0.0.0.0
+      - AGENT_MCP_PORT=8080
+      - AGENT_MCP_LOG_LEVEL=${LOG_LEVEL:-INFO}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - agent-mcp-network
+
+  # Optional: Dashboard service (uncomment to enable)
+  # agent-mcp-dashboard:
+  #   build:
+  #     context: ./agent_mcp/dashboard
+  #     dockerfile: Dockerfile
+  #   container_name: agent-mcp-dashboard
+  #   ports:
+  #     - "3847:3000"
+  #   environment:
+  #     - NEXT_PUBLIC_MCP_SERVER_URL=http://agent-mcp-server:8080
+  #   depends_on:
+  #     - agent-mcp-server
+  #   restart: unless-stopped
+  #   networks:
+  #     - agent-mcp-network
+
+volumes:
+  agent-mcp-data:
+    driver: local
+
+networks:
+  agent-mcp-network:
+    driver: bridge
